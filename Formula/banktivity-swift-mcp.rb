@@ -1,9 +1,9 @@
 class BanktivitySwiftMcp < Formula
   desc "MCP server and CLI for Banktivity personal finance vaults"
   homepage "https://github.com/sflinter/banktivity-swift-mcp"
-  url "https://github.com/sflinter/banktivity-swift-mcp/releases/download/v0.18.0/banktivity-swift-mcp-v0.18.0-macos-universal.tar.gz"
-  sha256 "ef8642113b461ac12365c1c059d17f6d70ceda9e5df3aff960e993b2ea3296c3"
-  version "0.18.0"
+  url "https://github.com/sflinter/banktivity-swift-mcp/releases/download/v0.19.0/banktivity-swift-mcp-v0.19.0-macos-universal.tar.gz"
+  sha256 "6908f690b755fb32520195247e8ae5879d05eebe413e6c36edf5d0625cdf93a8"
+  version "0.19.0"
   license "MIT"
 
   depends_on :macos
