@@ -1,19 +1,22 @@
 class BanktivitySwiftMcp < Formula
   desc "MCP server and CLI for Banktivity personal finance vaults"
   homepage "https://github.com/sflinter/banktivity-swift-mcp"
-  url "https://github.com/sflinter/banktivity-swift-mcp/releases/download/v0.19.0/banktivity-swift-mcp-v0.19.0-macos-universal.tar.gz"
-  sha256 "6908f690b755fb32520195247e8ae5879d05eebe413e6c36edf5d0625cdf93a8"
+  url "https://github.com/aasandi/banktivity-swift-mcp/archive/b6fba58cd25633a4f3d29f98758351cebc17dfb7.tar.gz"
   version "0.19.0"
+  sha256 "127dd12e50e1d854688f2d874ea3343c5086133ddfaa6ce8341966f33c5b2200"
   license "MIT"
 
+  depends_on xcode: ["15.0", :build]
   depends_on :macos
 
   def install
-    bin.install "banktivity-cli"
-    bin.install "banktivity-mcp"
+    system "swift", "build", "--configuration", "release", "--product", "banktivity-cli"
+    system "swift", "build", "--configuration", "release", "--product", "banktivity-mcp"
+    bin.install ".build/release/banktivity-cli"
+    bin.install ".build/release/banktivity-mcp"
   end
 
   test do
-    assert_match "0.18.0", shell_output("#{bin}/banktivity-cli --version")
+    assert_match version.to_s, shell_output("#{bin}/banktivity-cli --version")
   end
 end
